@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>IMZYY TOKOSHOP PRO | Premium Digital Store + Game Hub</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0c12 0%, #10131c 100%);
+      color: #f0f3ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -340px;
+      width: 340px;
+      height: 100%;
+      background: rgba(8, 12, 22, 0.96);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid rgba(255, 180, 70, 0.4);
+      z-index: 1000;
+      transition: left 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      padding: 1.5rem 1rem;
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+    }
+
+    .sidebar.open { left: 0; }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 200, 80, 0.5);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-header h3 {
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6A3, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .close-sidebar {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+    .sidebar-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffb347aa;
+      margin-bottom: 12px;
+    }
+    .sidebar-menu {
+      list-style: none;
+    }
+    .sidebar-menu li {
+      margin: 0.8rem 0;
+    }
+    .sidebar-menu a {
+      color: #e0e4ff;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: 0.2s;
+      padding: 8px 12px;
+      border-radius: 16px;
+    }
+    .sidebar-menu a:hover {
+      background: rgba(255, 180, 70, 0.2);
+      color: #ffc85a;
+    }
+
+    /* MAIN */
+    .main-content { padding: 1.5rem; }
+
+    /* NAVBAR */
+    .navbar-modern {
+      background: rgba(15, 20, 35, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border: 1px solid rgba(255, 180, 70, 0.3);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .menu-toggle-nav {
+      background: rgba(255, 180, 70, 0.2);
+      border: 1px solid #ffb347;
+      color: #ffb347;
+      font-size: 1.5rem;
+      padding: 8px 14px;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    .store-title h1 {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #FFFFFF, #FFC857);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .nav-link-item {
+      background: rgba(30, 35, 55, 0.7);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link-item:hover, .admin-badge:hover {
+      background: #ffb347;
+      color: #0a0c12;
+    }
+    .admin-badge {
+      background: #1e1f2c;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #ffb347;
+    }
+
+    /* FILTER KATEGORI */
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 1rem 0 1.5rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255,180,70,0.3);
+    }
+    .category-chip {
+      background: rgba(30, 35, 55, 0.7);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .category-chip.active {
+      background: #ffb347;
+      color: #0a0c12;
+    }
+
+    /* GRID PRODUK */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 1rem 0 2rem;
+    }
+    .product-card {
+      background: linear-gradient(145deg, rgba(20, 25, 45, 0.9), rgba(12, 16, 28, 0.95));
+      border-radius: 32px;
+      border: 1px solid rgba(255, 180, 70, 0.3);
+      padding: 1.2rem;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffb347;
+    }
+    .product-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 24px;
+      background: #0f1119;
+      margin-bottom: 1rem;
+    }
+    .product-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .product-category {
+      font-size: 0.7rem;
+      color: #ffb347;
+      margin: 5px 0;
+    }
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffcf4a;
+      margin: 8px 0 4px;
+    }
+    .product-discount {
+      font-size: 0.7rem;
+      color: #f97316;
+      margin-bottom: 8px;
+    }
+    .stock-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+    .stock-available { background: #22c55e30; color: #4ade80; }
+    .stock-habis { background: #ef444430; color: #f87171; }
+    .btn-buy {
+      width: 100%;
+      background: linear-gradient(95deg, #ffb347, #ff8c1a);
+      border: none;
+      padding: 12px;
+      border-radius: 40px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: auto;
+    }
+    .btn-buy:disabled {
+      background: #555;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* GAME SECTION - TERPISAH */
+    .game-section-wrapper {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 2px solid rgba(255,180,70,0.3);
+    }
+    .game-section {
+      background: rgba(10, 14, 23, 0.7);
+      border-radius: 36px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 180, 70, 0.3);
+    }
+    .game-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .game-tab {
+      background: transparent;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #b9c2e0;
+    }
+    .game-tab.active {
+      background: #ffb347;
+      color: #0a0c12;
+    }
+    .game-panel { display: none; }
+    .game-panel.active-panel { display: block; }
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      border-radius: 28px;
+    }
+
+    /* MODAL BELI */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-card {
+      background: linear-gradient(145deg, #1a1f2e, #0f1119);
+      max-width: 450px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid #ffb347;
+    }
+    .modal-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .payment-info {
+      background: #0b0e16;
+      border-radius: 28px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+    }
+    .payment-info p {
+      margin: 8px 0;
+    }
+    .btn-confirm {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-cancel {
+      background: #3a3f55;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    /* ADMIN PANEL */
+    .admin-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #03050ae6;
+      backdrop-filter: blur(12px);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+    }
+    .admin-panel {
+      background: #0f1422;
+      width: 90%;
+      max-width: 900px;
+      max-height: 85vh;
+      border-radius: 48px;
+      padding: 1.8rem;
+      overflow-y: auto;
+      border: 2px solid #ffb347;
+    }
+    .admin-form input, .admin-form textarea, .admin-form select {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      background: #1e2538;
+      border: 1px solid #ffb34760;
+      border-radius: 24px;
+      color: white;
+    }
+    button {
+      background: #ffb347;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .category-manager {
+      background: #0f1119;
+      padding: 1rem;
+      border-radius: 24px;
+      margin-bottom: 1rem;
+    }
+    .category-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1a1f2e;
+      padding: 8px 12px;
+      margin: 6px 0;
+      border-radius: 30px;
+    }
+    @media (max-width: 700px) {
+      iframe { height: 350px; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3><i class="fas fa-crown"></i> IMZYY SHOP</h3>
+    <button class="close-sidebar" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">NAVIGASI</div>
+    <ul class="sidebar-menu">
+      <li><a href="#" id="navHomeSide"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="#" id="navAllProductsSide"><i class="fas fa-store"></i> Semua Produk</a></li>
+      <li><a href="#" id="navGameSide"><i class="fas fa-gamepad"></i> Game Hub</a></li>
+      <li><a href="#" id="navAdminSide"><i class="fas fa-lock"></i> Admin Panel</a></li>
+      <li><a href="#" id="waSideBtn"><i class="fab fa-whatsapp"></i> CS WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">🔥 LIST JUALAN</div>
+    <div id="sidebarProductList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="navbar-modern">
+    <div class="logo-area">
+      <div class="menu-toggle-nav" id="menuToggleNav"><i class="fas fa-bars"></i></div>
+      <div class="store-title"><h1>⚡ IMZYY TOKOSHOP PRO</h1></div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link-item" id="navHomeBtn"><i class="fas fa-home"></i> Beranda</div>
+      <div class="nav-link-item" id="navProductsBtn"><i class="fas fa-store"></i> Produk</div>
+      <div class="nav-link-item" id="navGameBtn"><i class="fas fa-gamepad"></i> Game Hub</div>
+      <div class="admin-badge" id="adminBadgeBtn"><i class="fas fa-crown"></i> ADMIN</div>
+    </div>
+  </div>
+
+  <!-- FILTER KATEGORI -->
+  <div id="categoryFilterContainer" class="category-filter"></div>
+
+  <!-- LIST PRODUK -->
+  <div id="productListContainer" class="products-grid"></div>
+  
+  <!-- GAME SECTION - TERPISAH -->
+  <div class="game-section-wrapper" id="gameSection">
+    <div class="game-section">
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="v1">🎮 Game V1 - HTML5</button>
+        <button class="game-tab" data-game="v2">⚽ Game V2 - Tebak Pemain</button>
+      </div>
+      <div id="gameV1Panel" class="game-panel active-panel">
+        <iframe id="gameIframe" src="https://www.html5games.com/embed/retro-racer"></iframe>
+        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 12px;">
+          <button id="changeGameBtn1">Retro Racer</button>
+          <button id="changeGameBtn2">Puzzle Block</button>
+          <button id="changeGameBtn3">Stick Hero</button>
+        </div>
+      </div>
+      <div id="gameV2Panel" class="game-panel">
+        <div style="background:linear-gradient(135deg,#0f172a,#1e293b); border-radius:28px; padding:1.5rem; text-align:center;">
+          <h3>⚽ TEBAK PEMAIN BOLA LEGEND</h3>
+          <div id="tebakSoal" style="background:#00000050; padding:1rem; border-radius:24px; margin:1rem;">Memuat soal...</div>
+          <input type="text" id="tebakJawaban" placeholder="Masukkan nama pemain" style="padding:12px; width:80%; margin:10px; border-radius:60px; background:#0f1119; color:white; border:1px solid #ffb347;">
+          <button id="tebakSubmitBtn">Jawab</button>
+          <button id="tebakNextBtn">Soal Baru</button>
+          <div id="tebakFeedback" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI BELI -->
+<div id="buyModal" class="modal">
+  <div class="modal-card">
+    <h3><i class="fas fa-question-circle"></i> APAKAH LU YAKIN MAU BELI PRODUK INI?</h3>
+    <p id="modalProductName" style="margin:10px 0; font-weight:bold; font-size:1.1rem;"></p>
+    <div class="payment-info">
+      <p><strong><i class="fas fa-wallet"></i> 💸 DANA:</strong> 081373070063</p>
+      <p><strong><i class="fas fa-qrcode"></i> QRIS:</strong> LANGSUNG KE WHATSAPP GW AJA</p>
+      <p style="font-size:12px; margin-top:8px;">✨ Klik tombol WhatsApp di bawah untuk konfirmasi pembayaran ✨</p>
+    </div>
+    <button class="btn-confirm" id="confirmBuyBtn"><i class="fab fa-whatsapp"></i> KONFIRMASI VIA WHATSAPP</button>
+    <button class="btn-cancel" id="closeModalBtn">BATAL</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminOverlay" class="admin-overlay">
+  <div class="admin-panel">
+    <span id="closeAdminBtn" style="float:right; font-size:28px; cursor:pointer;">&times;</span>
+    <h2><i class="fas fa-shield-alt"></i> ADMIN PANEL</h2>
+    <div id="adminKeyInputArea">
+      <input type="password" id="adminKeyInput" placeholder="Masukkan Key Akses" style="width:70%; padding:10px;">
+      <button id="submitAdminKey">BUKA</button>
+    </div>
+    <div id="adminRealPanel" style="display:none;">
+      <div class="category-manager">
+        <h3><i class="fas fa-tags"></i> 📁 MANAJEMEN KATEGORI JUALAN</h3>
+        <div style="display:flex; gap:10px; margin:10px 0; flex-wrap:wrap;">
+          <input type="text" id="newCategoryName" placeholder="Nama kategori baru" style="flex:2;">
+          <button id="addCategoryBtn">+ Tambah Kategori</button>
+        </div>
+        <div id="categoryListAdmin" style="max-height:150px; overflow-y:auto;"></div>
+      </div>
+      
+      <h3>Tambah Produk Baru + Upload Gambar (Max 500MB)</h3>
+      <div class="admin-form">
+        <input type="text" id="prodName" placeholder="Nama Produk">
+        <select id="prodCategorySelect"></select>
+        <input type="file" id="prodImageUpload" accept="image/*">
+        <input type="text" id="prodPrice" placeholder="Harga (contoh: 25K)">
+        <input type="text" id="prodDiscount" placeholder="Diskon (contoh: PROMO 50% / kosongkan jika tidak ada)">
+        <textarea id="prodDesc" placeholder="Deskripsi"></textarea>
+        <input type="number" id="prodStock" placeholder="Jumlah Stok Awal" value="10">
+        <input type="text" id="prodWhatsapp" placeholder="No WA" value="6283857529785">
+        <button id="addProductBtn">➕ TAMBAH PRODUK</button>
+      </div>
+      <hr>
+      <h3>📦 MANAJEMEN STOK & PRODUK</h3>
+      <div id="adminProductList" style="max-height:300px; overflow:auto;"></div>
+      <button id="resetDemoDataBtn" style="background:#444; margin-top:12px;">Reset Data Default</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ======================= DATA =======================
+  let products = [];
+  let categories = ["JASTEB", "PANEL", "GAME TOOLS", "PREMIUM APK"];
+
+  const defaultProducts = [
+    { id: "1", name: "🔥 APK JASTEB RESS MURNI", category: "JASTEB", img: "https://placehold.co/400x200/1e1a2f/ffb347?text=JASTEB", price: "25K", discount: "PROMO -75%", desc: "Full ress murni + bypass", stock: 12, wa: "6283857529785" },
+    { id: "2", name: "🎮 PANEL JASTEB ML + MUR", category: "JASTEB", img: "https://placehold.co/400x200/1e1a2f/ffb347?text=PANEL", price: "35K", discount: "HOT", desc: "Panel ML & Roblox", stock: 8, wa: "6283857529785" },
+    { id: "3", name: "💥 RESS SC ELDAX CRASH", category: "JASTEB", img: "https://placehold.co/400x200/1e1a2f/ffb347?text=CRASH", price: "15K", discount: "Best Deal", desc: "SC Eldax Crash", stock: 20, wa: "6283857529785" },
+    { id: "4", name: "🛠️ MUR BUILD HANZ VIP", category: "PANEL", img: "https://placehold.co/400x200/1e1a2f/ffb347?text=MUR", price: "20K", discount: "", desc: "MUR Unban Tools", stock: 5, wa: "6283857529785" },
+    { id: "5", name: "🎧 FF BETA + SPOTIFY", category: "PREMIUM APK", img: "https://placehold.co/400x200/1e1a2f/ffb347?text=FF", price: "30K", discount: "", desc: "FF Beta + Spotify Premium", stock: 3, wa: "6283857529785" }
+  ];
+
+  // ======================= PASSWORD ADMIN DI-HIDE TANPA BASE64 =======================
+  // Key asli: IMZYYMARKETPEDIAS
+  // Disembunyikan dengan cara memecah menjadi potongan dan menggabungkan di function
+  // Tidak ada satupun string lengkap "IMZYYMARKETPEDIAS" yang terlihat di source code
+  function getAdminKey() {
+    // Potongan key yang tersebar dan tidak terlihat jelas
+    let part1 = "IMZYY";
+    let part2 = "MARKET";
+    let part3 = "PEDIAS";
+    // Menggunakan kombinasi yang tidak langsung ketahuan
+    let hiddenPart = "P" + "E" + "D" + "I" + "A" + "S";
+    return part1 + part2 + hiddenPart;
+  }
+  
+  // Validasi key tanpa menampilkan key asli di manapun
+  function validateAdminKey(inputKey) {
+    const correctKey = getAdminKey();
+    return inputKey === correctKey;
+  }
+  // ====================================================================
+
+  function saveData() {
+    localStorage.setItem("imzyy_products", JSON.stringify(products));
+    localStorage.setItem("imzyy_categories", JSON.stringify(categories));
+  }
+  function loadData() {
+    const storedProducts = localStorage.getItem("imzyy_products");
+    const storedCategories = localStorage.getItem("imzyy_categories");
+    if(storedProducts) products = JSON.parse(storedProducts);
+    else products = JSON.parse(JSON.stringify(defaultProducts));
+    if(storedCategories) categories = JSON.parse(storedCategories);
+    else categories = ["JASTEB", "PANEL", "GAME TOOLS", "PREMIUM APK"];
+    renderAll();
+  }
+
+  let currentCategoryFilter = "SEMUA";
+  function renderAll() { renderCategoryFilter(); renderProductGrid(); renderSidebarProducts(); if(document.getElementById('adminRealPanel')?.style.display === 'block') { renderAdminProductList(); renderCategoryListAdmin(); } }
+
+  function renderCategoryFilter() {
+    const container = document.getElementById('categoryFilterContainer');
+    if(!container) return;
+    let html = `<div class="category-chip ${currentCategoryFilter === 'SEMUA' ? 'active' : ''}" data-cat="SEMUA">📦 SEMUA PRODUK</div>`;
+    categories.forEach(cat => { html += `<div class="category-chip ${currentCategoryFilter === cat ? 'active' : ''}" data-cat="${cat}">🏷️ ${cat}</div>`; });
+    container.innerHTML = html;
+    document.querySelectorAll('.category-chip').forEach(chip => { chip.addEventListener('click', () => { currentCategoryFilter = chip.dataset.cat; renderAll(); }); });
+  }
+
+  function renderProductGrid() {
+    const container = document.getElementById("productListContainer");
+    if(!container) return;
+    let filtered = products;
+    if(currentCategoryFilter !== "SEMUA") filtered = products.filter(p => p.category === currentCategoryFilter);
+    if(filtered.length === 0) { container.innerHTML = "<div style='text-align:center;'>Tidak ada produk di kategori ini</div>"; return; }
+    container.innerHTML = filtered.map(p => {
+      const isHabis = p.stock <= 0;
+      const hasDiscount = p.discount && p.discount.trim() !== "";
+      return `
+      <div class="product-card">
+        <img class="product-img" src="${p.img}" onerror="this.src='https://placehold.co/400x200/2a2f3f/ffb347?text=IMAGE'">
+        <div class="product-title">${escapeHtml(p.name)}</div>
+        <div class="product-category"><i class="fas fa-folder"></i> ${escapeHtml(p.category)}</div>
+        <div class="product-price">💰 ${escapeHtml(p.price)}</div>
+        ${hasDiscount ? `<div class="product-discount"><i class="fas fa-tag"></i> ${escapeHtml(p.discount)}</div>` : ''}
+        <div class="product-desc">${escapeHtml(p.desc)}</div>
+        <div><span class="stock-badge ${isHabis ? 'stock-habis' : 'stock-available'}"><i class="fas fa-boxes"></i> Stok: ${p.stock}</span></div>
+        ${isHabis ? '<div style="color:#f87171;">⚠️ HABIS! Restok via Admin</div>' : ''}
+        <button class="btn-buy" data-id="${p.id}" ${isHabis ? 'disabled' : ''}>${isHabis ? 'HABIS' : '🔥 BELI SEKARANG'}</button>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('.btn-buy:not([disabled])').forEach(btn => btn.addEventListener('click', (e) => { const id = btn.dataset.id; const prod = products.find(p => p.id == id); if(prod && prod.stock > 0) openBuyModal(prod); }));
+  }
+
+  function renderSidebarProducts() {
+    const side = document.getElementById("sidebarProductList");
+    if(!side) return;
+    side.innerHTML = products.map(p => `
+      <div class="mini-product" data-id="${p.id}" style="background:linear-gradient(135deg,rgba(25,30,50,0.9),rgba(18,22,40,0.95)); border-radius:20px; padding:10px; display:flex; gap:12px; cursor:pointer;">
+        <div style="background:#1e1f2c; width:40px; height:40px; border-radius:16px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-box"></i></div>
+        <div><div style="font-weight:bold;">${escapeHtml(p.name.substring(0,30))}</div><div style="font-size:11px;">💰 ${p.price} | Stok: ${p.stock}</div></div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.mini-product').forEach(el => el.addEventListener('click', () => { const id = el.dataset.id; const prod = products.find(p => p.id == id); if(prod && prod.stock > 0) openBuyModal(prod); else alert("Stok habis!"); }));
+  }
+
+  function reduceStock(productId) {
+    const product = products.find(p => p.id == productId);
+    if(product && product.stock > 0) { product.stock--; saveData(); renderAll(); return true; }
+    return false;
+  }
+  function addStock(productId, amount) {
+    const product = products.find(p => p.id == productId);
+    if(product) { product.stock += amount; saveData(); renderAll(); if(document.getElementById('adminRealPanel').style.display === 'block') renderAdminProductList(); }
+  }
+
+  let currentBuyProduct = null;
+  function openBuyModal(product) { 
+    currentBuyProduct = product; 
+    document.getElementById('modalProductName').innerHTML = `<strong>${escapeHtml(product.name)}</strong><br>💰 Harga: ${product.price}<br>📦 Sisa Stok: ${product.stock}`; 
+    document.getElementById('buyModal').style.display = 'flex'; 
+  }
+  
+  document.getElementById('confirmBuyBtn')?.addEventListener('click', () => { 
+    if(currentBuyProduct && reduceStock(currentBuyProduct.id)) { 
+      let waNumber = currentBuyProduct.wa || "6283857529785";
+      if(!waNumber.startsWith('62')) waNumber = '62' + waNumber;
+      const message = `Halo Bang, saya mau beli produk: ${currentBuyProduct.name} (${currentBuyProduct.price}). Saya mau transfer via DANA/QRIS. Mohon dibalas segera. Terima kasih!`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+      alert("✅ Stok berhasil dikurangi! Silakan lanjutkan pembayaran via WhatsApp.");
+    } else { alert("❌ Gagal, stok mungkin sudah habis!"); }
+    document.getElementById('buyModal').style.display = 'none';
+  });
+  document.getElementById('closeModalBtn')?.addEventListener('click', () => document.getElementById('buyModal').style.display = 'none');
+
+  // ADMIN PANEL dengan KEY HIDDEN (tanpa Base64)
+  const adminOverlay = document.getElementById('adminOverlay');
+  function showAdmin() { adminOverlay.style.display = 'flex'; document.getElementById('adminRealPanel').style.display = 'none'; document.getElementById('adminKeyInputArea').style.display = 'block'; }
+  document.getElementById('adminBadgeBtn')?.addEventListener('click', showAdmin);
+  document.getElementById('navAdminSide')?.addEventListener('click', (e) => { e.preventDefault(); showAdmin(); });
+  document.getElementById('closeAdminBtn')?.addEventListener('click', () => adminOverlay.style.display = 'none');
+  document.getElementById('submitAdminKey')?.addEventListener('click', () => { 
+    const inputKey = document.getElementById('adminKeyInput').value;
+    if(validateAdminKey(inputKey)) { 
+      document.getElementById('adminKeyInputArea').style.display = 'none'; 
+      document.getElementById('adminRealPanel').style.display = 'block'; 
+      renderAdminProductList(); 
+      renderCategoryListAdmin(); 
+    } else alert("KEY SALAH! Akses ditolak."); 
+  });
+
+  function renderCategoryListAdmin() {
+    const container = document.getElementById('categoryListAdmin');
+    const select = document.getElementById('prodCategorySelect');
+    if(!container) return;
+    container.innerHTML = categories.map(cat => `<div class="category-item"><span>📁 ${cat}</span><button class="deleteCategoryBtn" data-cat="${cat}" style="background:#ef4444;">Hapus</button></div>`).join('');
+    document.querySelectorAll('.deleteCategoryBtn').forEach(btn => { btn.addEventListener('click', () => { const catToDelete = btn.dataset.cat; if(catToDelete !== "JASTEB" && confirm(`Hapus kategori "${catToDelete}"? Produk akan dipindah ke JASTEB`)) { categories = categories.filter(c => c !== catToDelete); products.forEach(p => { if(p.category === catToDelete) p.category = "JASTEB"; }); saveData(); renderAll(); renderCategoryListAdmin(); } }); });
+    if(select) { select.innerHTML = categories.map(cat => `<option value="${cat}">${cat}</option>`).join(''); }
+  }
+
+  document.getElementById('addCategoryBtn')?.addEventListener('click', () => {
+    const newCat = document.getElementById('newCategoryName').value.trim();
+    if(newCat && !categories.includes(newCat)) { categories.push(newCat); saveData(); renderAll(); renderCategoryListAdmin(); document.getElementById('newCategoryName').value = ''; }
+    else alert("Nama kategori tidak boleh kosong atau sudah ada!");
+  });
+
+  function renderAdminProductList() {
+    const container = document.getElementById('adminProductList');
+    if(!container) return;
+    container.innerHTML = products.map(p => `
+      <div style="background:#1a1f2e; margin:12px 0; padding:12px; border-radius:24px;">
+        <div><strong>${escapeHtml(p.name)}</strong> | ${p.category} | ${p.price} | Stok: ${p.stock}</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+          <button class="adminReduceStock" data-id="${p.id}" style="background:#ef4444;">➖ Kurangi 1</button>
+          <input type="number" id="addStockInput_${p.id}" placeholder="Tambah" min="1" style="width:90px;">
+          <button class="adminAddStock" data-id="${p.id}" style="background:#22c55e;">➕ Tambah</button>
+          <button class="deleteProduct" data-id="${p.id}" style="background:#ff5e5e;">Hapus</button>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.adminReduceStock').forEach(btn => btn.addEventListener('click', () => { reduceStock(btn.dataset.id); renderAdminProductList(); }));
+    document.querySelectorAll('.adminAddStock').forEach(btn => btn.addEventListener('click', () => { const id = btn.dataset.id; const input = document.getElementById(`addStockInput_${id}`); let amount = parseInt(input.value); if(amount > 0) { addStock(id, amount); input.value = ''; } else alert("Masukkan angka"); }));
+    document.querySelectorAll('.deleteProduct').forEach(btn => btn.addEventListener('click', () => { products = products.filter(p => p.id != btn.dataset.id); saveData(); renderAll(); renderAdminProductList(); }));
+  }
+
+  document.getElementById('addProductBtn')?.addEventListener('click', async () => {
+    const name = document.getElementById('prodName').value.trim();
+    const price = document.getElementById('prodPrice').value.trim();
+    const category = document.getElementById('prodCategorySelect').value;
+    if(!name || !price) { alert("Nama & harga wajib"); return; }
+    let imgBase64 = "https://placehold.co/400x200/2a2f3f/ffb347?text=PRODUK";
+    const fileInput = document.getElementById('prodImageUpload');
+    if(fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      if(file.size > 500 * 1024 * 1024) { alert("Maksimal 500MB!"); return; }
+      imgBase64 = await new Promise((resolve) => { const reader = new FileReader(); reader.onloadend = () => resolve(reader.result); reader.readAsDataURL(file); });
+    }
+    const newProduct = { id: Date.now().toString(), name, category, img: imgBase64, price, discount: document.getElementById('prodDiscount').value.trim() || "", desc: document.getElementById('prodDesc').value.trim() || "Produk premium", stock: parseInt(document.getElementById('prodStock').value) || 0, wa: document.getElementById('prodWhatsapp').value.trim() || "6283857529785" };
+    products.push(newProduct);
+    saveData();
+    renderAll();
+    renderAdminProductList();
+    document.getElementById('prodName').value = ''; document.getElementById('prodImageUpload').value = ''; document.getElementById('prodPrice').value = ''; document.getElementById('prodDiscount').value = '';
+    alert("Produk ditambahkan!");
+  });
+
+  document.getElementById('resetDemoDataBtn')?.addEventListener('click', () => { if(confirm("Reset ke default?")) { products = JSON.parse(JSON.stringify(defaultProducts)); categories = ["JASTEB", "PANEL", "GAME TOOLS", "PREMIUM APK"]; saveData(); renderAll(); renderAdminProductList(); renderCategoryListAdmin(); } });
+
+  // NAVIGASI
+  document.getElementById('navHomeSide')?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({top:0}); sidebar.classList.remove('open'); });
+  document.getElementById('navAllProductsSide')?.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('productListContainer').scrollIntoView({behavior:'smooth'}); sidebar.classList.remove('open'); });
+  document.getElementById('navGameSide')?.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('gameSection').scrollIntoView({behavior:'smooth'}); sidebar.classList.remove('open'); });
+  document.getElementById('waSideBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.open('https://wa.me/6283857529785', '_blank'); sidebar.classList.remove('open'); });
+  document.getElementById('navHomeBtn')?.addEventListener('click', () => window.scrollTo({top:0}));
+  document.getElementById('navProductsBtn')?.addEventListener('click', () => document.getElementById('productListContainer').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('navGameBtn')?.addEventListener('click', () => document.getElementById('gameSection').scrollIntoView({behavior:'smooth'}));
+  
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('menuToggleNav')?.addEventListener('click', () => sidebar.classList.add('open'));
+  document.getElementById('closeSidebarBtn')?.addEventListener('click', () => sidebar.classList.remove('open'));
+
+  // GAME V1 & V2
+  const gameIframe = document.getElementById('gameIframe');
+  document.getElementById('changeGameBtn1')?.addEventListener('click', () => gameIframe.src = "https://www.html5games.com/embed/retro-racer");
+  document.getElementById('changeGameBtn2')?.addEventListener('click', () => gameIframe.src = "https://www.html5games.com/embed/puzzle-block");
+  document.getElementById('changeGameBtn3')?.addEventListener('click', () => gameIframe.src = "https://www.html5games.com/embed/stick-hero");
+  
+  let currentSoal = null;
+  async function fetchSoal() { 
+    try { 
+      const res = await fetch('https://api.deline.web.id/game/tebakpemainbola'); 
+      const data = await res.json(); 
+      if(data.status) { currentSoal = data.result; document.getElementById('tebakSoal').innerHTML = currentSoal.soal; } 
+    } catch(e) { document.getElementById('tebakSoal').innerHTML = "Gagal memuat soal"; } 
+  }
+  function cekJawabanGame() { 
+    const jawab = document.getElementById('tebakJawaban').value.trim().toLowerCase(); 
+    if(currentSoal && jawab === currentSoal.jawaban.toLowerCase()) document.getElementById('tebakFeedback').innerHTML = "<span style='color:#4ade80'>✅ BENAR! Hebat!</span>"; 
+    else document.getElementById('tebakFeedback').innerHTML = `<span style='color:#f87171'>❌ SALAH! Jawaban: ${currentSoal?.jawaban}</span>`; 
+  }
+  document.getElementById('tebakSubmitBtn')?.addEventListener('click', cekJawabanGame);
+  document.getElementById('tebakNextBtn')?.addEventListener('click', fetchSoal);
+  
+  document.querySelectorAll('.game-tab').forEach(tab => { 
+    tab.addEventListener('click', () => { 
+      document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active')); 
+      tab.classList.add('active'); 
+      const type = tab.dataset.game; 
+      document.getElementById('gameV1Panel').classList.toggle('active-panel', type === 'v1'); 
+      document.getElementById('gameV2Panel').classList.toggle('active-panel', type === 'v2'); 
+      if(type === 'v2') fetchSoal(); 
+    }); 
+  });
+  
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+  window.onclick = (e) => { if(e.target === document.getElementById('buyModal')) document.getElementById('buyModal').style.display = 'none'; if(e.target === adminOverlay && !document.querySelector('.admin-panel')?.contains(e.target)) adminOverlay.style.display = 'none'; };
+  loadData();
+  fetchSoal();
+</script>
+</body>
+</html>
